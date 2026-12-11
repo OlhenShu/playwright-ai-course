@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поглиблена автоматизація тестування з Playwright та AI — SoftServe Academy</title>
+  <meta name="description" content="Курс SoftServe Academy: Playwright, TypeScript і ШІ для автоматизації тестування. 18 занять, ментор, 08.02.2027 — 09.04.2027.">
+  <link rel="stylesheet" href="css/styles.css?v=41">
+</head>
+<body>
+  <a class="skip" href="#main">До змісту</a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h12v11H7z"/><path d="M5 5h12v3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></g></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8h7v7l-8 8-7-7z"/><circle cx="16.2" cy="7.8" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-cert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10v14l-5-2.2-5 2.2z"/><path d="M10 8h4M10 11.5h4"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v9H9l-4 3V6z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.2l2.6 2.6L16.2 9"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.4 2.6 2.4 13.4 0 16M12 4c-2.4 2.6-2.4 13.4 0 16"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></g></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M6 19.5c1.1-3 3.2-4.5 6-4.5s4.9 1.5 6 4.5"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="2.4"/><circle cx="16" cy="9.5" r="2"/><path d="M4.5 18.5c.8-2.5 2.5-3.7 4.6-3.7s3.7 1.2 4.5 3.7M14 15.2c1.3-.4 2.5.1 3.4 1.6"/></g></symbol>
+    <symbol id="i-bubbles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9v6H7l-3 2V6z"/><path d="M12 10h8v5h-2.2L16 17v-2h-4"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.5 6.2 6 1.3-6 1.8L12 20.5l-1.5-7.7-6-1.8 6-1.3L12 3.5z"/></g></symbol>
+    <symbol id="i-event" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M8 4v4M16 4v4M4 11h16"/></g></symbol>
+    <symbol id="i-ribbon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4.5"/><path d="M9 13.2L8 20l4-2 4 2-1-6.8"/></g></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="header-bar">
+      <a class="logo" href="https://career.softserveinc.com/uk-ua">softserve</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+        <span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="https://career.softserveinc.com/uk-ua">Твоя кар'єра</a>
+        <a href="#path">Маршрут</a>
+        <a class="nav-cta" href="https://career.softserveinc.com/groups/a1ff7270-bc46-4808-9d28-ee3e400c6db9">Реєстрація</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Поглиблена автоматизація тестування з <span>Playwright та AI</span></h1>
+          <p class="hero-sub">Будуй ефективні automation framework, інтегруючи AI у процес розробки тестів</p>
+          <a class="btn hero-btn" href="https://career.softserveinc.com/groups/a1ff7270-bc46-4808-9d28-ee3e400c6db9">Реєстрація</a>
+        </div>
+        <aside class="group" aria-label="Група">
+          <h2>Група</h2>
+          <ul>
+            <li><svg class="pic" aria-hidden="true"><use href="#i-event"/></svg><span>Старт</span><strong>08.02.2027 — 09.04.2027</strong></li>
+            <li><svg class="pic" aria-hidden="true"><use href="#i-globe"/></svg><span>Мова</span><strong>Українська</strong></li>
+          </ul>
+          <div class="count" role="timer" aria-label="Час до старту курсу">
+            <p class="count-label">До старту · 8 лютого, 18:00</p>
+            <div class="count-grid">
+              <div><b data-part="days">00</b><span data-label="days">дні</span></div>
+              <div><b data-part="hours">00</b><span data-label="hours">години</span></div>
+              <div><b data-part="minutes">00</b><span data-label="minutes">хвилини</span></div>
+              <div><b data-part="seconds">00</b><span data-label="seconds">секунди</span></div>
+            </div>
+            <p class="sr" data-count-text></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <article class="sheet">
+      <nav class="crumbs" aria-label="Шлях">
+        <a href="https://career.softserveinc.com/uk-ua/courses">Курси</a>
+        <span aria-hidden="true">›</span>
+        <a href="https://career.softserveinc.com/uk-ua/courses/directions-automation-testing">Automation Testing</a>
+      </nav>
+
+      <div class="copy">
+        <div class="intro">
+          <p>Цей курс орієнтований на спеціалістів, які хочуть опанувати автоматизацію тестування вебзастосунків на JavaScript/TypeScript, використовуючи фреймворк Playwright та інструменти штучного інтелекту для прискорення й підвищення стабільності тестів.</p>
+          <p>Для навчання потрібно знати теорію тестування та основи JavaScript/TypeScript, HTML/CSS, Git. Отримати ці навички можеш на курсах <a href="https://career.softserveinc.com/uk-ua/technology/course/testing-fundamentals">«Основи тестування та IT»</a>, <a href="https://career.softserveinc.com/uk-ua/technology/course/test-automation-fundamentals">«Основи автоматизації тестування»</a> та <a href="https://career.softserveinc.com/uk-ua/technology/course/javascript-fundamentals">«Основи Javascript/Typescript»</a>.</p>
+        </div>
+
+        <ul class="facts">
+          <li>
+            <span class="fact-top"><svg class="pic"><use href="#i-stack"/></svg><span class="fact-no">01</span></span>
+            <p><strong>18 занять</strong><span>два місяці з ментором</span></p>
+          </li>
+          <li>
+            <span class="fact-top"><svg class="pic"><use href="#i-clock"/></svg><span class="fact-no">02</span></span>
+            <p><strong>Пн і пт, 18:00</strong><span>до двох годин, онлайн</span></p>
+          </li>
+        </ul>
+
+        <section class="why">
+          <h2>Чому варто знати автоматизацію тестування</h2>
+          <p>Автоматизація тестування допомагає швидше перевіряти функціональність програмного забезпечення, підтримувати стабільну якість продукту та ефективно масштабувати процес розробки. Повторне виконання тестів, використання різних наборів даних і запуск на різних платформах дозволяють значно скоротити час перевірки та швидше виявляти помилки.</p>
+          <p>Одним із ключових інструментів автоматизації вебтестування є Playwright — фреймворк від Microsoft, який забезпечує стабільну роботу тестів, паралельне виконання, нативну підтримку Chromium, WebKit і Firefox, а також зручні інструменти для роботи з мережею, API, файлами та браузерним середовищем. Завдяки вбудованому тест-раннеру, репортам і можливостям інтеграції з AI-інструментами він дозволяє ефективно створювати, підтримувати та масштабувати автоматизовані тести.</p>
+        </section>
+
+        <section class="route-band" id="path">
+        <p class="kicker">01 / Програма</p>
+        <h2>Маршрут</h2>
+        <div class="route">
+          <div class="route-side">
+          <div class="station">
+            <span class="step-no step-no-plain" aria-hidden="true"></span>
+            <div class="step-copy">
+              <strong>До старту</strong>
+              <em>Потрібні базові знання JavaScript / TypeScript, теорії тестування, HTML/CSS і Git. Якщо їх ще немає, почни з цих курсів:</em>
+              <span class="station-links">
+                <a href="https://career.softserveinc.com/uk-ua/technology/course/testing-fundamentals">Основи тестування та IT</a>
+                <a href="https://career.softserveinc.com/uk-ua/technology/course/test-automation-fundamentals">Основи автоматизації тестування</a>
+                <a href="https://career.softserveinc.com/uk-ua/technology/course/javascript-fundamentals">Основи Javascript/Typescript</a>
+              </span>
+            </div>
+          </div>
+          <div class="station station-end">
+            <span class="step-no step-no-end" aria-hidden="true"></span>
+            <div class="step-copy">
+              <strong>На виході</strong>
+              <em>Фреймворк Playwright з нуля на TypeScript, ШІ для тестів і POM з перевіркою результату, API, мережа, кросбраузерні прогони і звітність, готова до CI.</em>
+            </div>
+          </div>
+          </div>
+        <ol class="path">
+          <li>
+            <details class="step" open>
+              <summary>
+                <span class="step-no">01</span>
+                <span class="step-copy"><strong>Основа</strong><em>3 заняття · TypeScript, раннер, локатори</em></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <ol class="lessons">
+                <li><b>01</b><div><strong>Основи TypeScript для Playwright</strong><ul><li>типи, інтерфейси, utility types</li><li>структура проекту та tsconfig</li><li>типізація сторінок, локаторів і тестових об’єктів</li></ul></div></li>
+                <li><b>02</b><div><strong>Playwright Test Runner</strong><ul><li>структура тестів: describe, test, beforeEach, afterEach</li><li>конфігурація: projects, retries, timeouts, screenshots</li><li>фікстури: global, project-level, test-level</li><li>використання expect API</li></ul></div></li>
+                <li><b>03</b><div><strong>Локатори та автоматичні очікування</strong><ul><li>locator(), рольові локатори (getByRole), тестові локатори (getByTestId)</li><li>асерти, retrying, стабільність тестів</li><li>best practices</li></ul></div></li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="step">
+              <summary>
+                <span class="step-no">02</span>
+                <span class="step-copy"><strong>ШІ в тестах</strong><em>2 заняття · генерація і перевірка коду</em></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <ol class="lessons">
+                <li><b>04</b><div><strong>Playwright + AI: практика сучасної автоматизації</strong><ul><li>AI-assisted тестування: генерація тестів за промптами</li><li>smart locators та self-healing підхід</li><li>автоматичне створення тестового коду</li><li>AI-аналіз падінь тестів</li></ul></div></li>
+                <li><b>05</b><div><strong>AI-генерація Page Object та тестових сценаріїв</strong><ul><li>prompt engineering для Playwright</li><li>генерація POM, COM та тестів</li><li>оптимізація AI-коду</li></ul></div></li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="step">
+              <summary>
+                <span class="step-no">03</span>
+                <span class="step-copy"><strong>Моделі сторінок</strong><em>4 заняття · POM, компоненти, фікстури</em></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <ol class="lessons">
+                <li><b>06</b><div><strong>Page Object Model Basics</strong><ul><li>структура класів та сторінок</li><li>локатори і дії</li><li>методи навігації</li></ul></div></li>
+                <li><b>07</b><div><strong>Component Object Model</strong><ul><li>виділення UI компонентів</li><li>вкладені об’єкти</li><li>повторне використання компонентів</li></ul></div></li>
+                <li><b>08</b><div><strong>Advanced POM Patterns</strong><ul><li>BasePage, Fluent API</li><li>Lazy Locators</li><li>успадкування між сторінками</li></ul></div></li>
+                <li><b>09</b><div><strong>Advanced Fixtures</strong><ul><li>створення власних фікстур</li><li>sharing browsers між тестами</li><li>worker fixtures</li></ul></div></li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="step">
+              <summary>
+                <span class="step-no">04</span>
+                <span class="step-copy"><strong>Масштаб</strong><em>2 заняття · дані, паралельність, браузери</em></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <ol class="lessons">
+                <li><b>10</b><div><strong>Parameterized та data-driven тести</strong><ul><li>test.each</li><li>робота з тестовими даними</li><li>конфігурації проектів</li></ul></div></li>
+                <li><b>11</b><div><strong>Паралельність та кросбраузерність</strong><ul><li>workers, shards</li><li>Chromium, WebKit, Firefox</li><li>мобільні емуляції</li></ul></div></li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="step">
+              <summary>
+                <span class="step-no">05</span>
+                <span class="step-copy"><strong>API і мережа</strong><em>5 занять · запити, сесії, моки, файли</em></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <ol class="lessons">
+                <li><b>12</b><div><strong>API Testing у Playwright</strong><ul><li>APIRequestContext</li><li>авторизація, заголовки, перехоплення</li><li>валідація відповідей</li></ul></div></li>
+                <li><b>13</b><div><strong>Cookies, Storage, Sessions</strong><ul><li>StorageState</li><li>pre-auth сценарії</li><li>збереження стану між тестами</li></ul></div></li>
+                <li><b>14</b><div><strong>API Mocking через Route / Fulfill</strong><ul><li>підміна відповідей</li><li>фейкові бекенди</li><li>advanced interception</li></ul></div></li>
+                <li><b>15</b><div><strong>Network mocking та умови мережі</strong><ul><li>offline / online режими</li><li>throttling, slow 3G</li><li>статичні ресурси</li></ul></div></li>
+                <li><b>16</b><div><strong>Робота з файлами</strong><ul><li>upload / download</li><li>перевірка контенту</li><li>файлові сценарії</li></ul></div></li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <details class="step">
+              <summary>
+                <span class="step-no">06</span>
+                <span class="step-copy"><strong>Звіти</strong><em>2 заняття · Playwright report і Allure</em></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <ol class="lessons">
+                <li><b>17</b><div><strong>Звітність у Playwright</strong><ul><li>HTML report</li><li>screenshots, videos</li><li>trace viewer</li></ul></div></li>
+                <li><b>18</b><div><strong>Allure Reporting</strong><ul><li>кроки, вкладення</li><li>інтеграція з CI</li><li>генерація детальних звітів</li></ul></div></li>
+              </ol>
+            </details>
+          </li>
+        </ol>
+        </div>
+        </section>
+
+        <section class="outcomes">
+          <h2>Після курсу ти вмітимеш</h2>
+          <ul class="skills">
+            <li>будувати повноцінні фреймворки Playwright з нуля</li>
+            <li>використовувати TypeScript для написання тестів</li>
+            <li>застосовувати AI для генерації тестів, локаторів та POM</li>
+            <li>інтегрувати IDE з ШІ-інструментами розробника</li>
+            <li>використовувати ШІ для розробки та аналізу коду</li>
+            <li>будувати Page Object та Component Object моделі</li>
+            <li>створювати стабільні UI тести з auto-waiting</li>
+            <li>працювати з APIRequestContext для API-тестів</li>
+            <li>робити network mocking, routing, request interception</li>
+            <li>писати data-driven, parameterized та cross-browser тести</li>
+            <li>ефективно формулювати запити до ШІ та перевіряти отримані результати</li>
+            <li>готувати проєкти до CI/CD та формувати професійну звітність</li>
+            <li>використовувати Allure для кроків, вкладень, скріншотів та відео</li>
+          </ul>
+        </section>
+
+        <p class="kicker">02 / Участь</p>
+        <h2>Реєстрація</h2>
+        <p>Після реєстрації на курс ти отримаєш доступ до чату з ментором в Discord, де зможеш поставити додаткові питання щодо програми курсу.</p>
+        <div class="offer">
+          <div>
+            <p class="date">08.02.2027 — 09.04.2027</p>
+            <h3>Поглиблена автоматизація тестування із застосуванням ШІ та з використанням фреймворку Playwright</h3>
+          </div>
+          <div>
+            <p class="price">13 999 <small>грн</small></p>
+            <a class="btn" href="https://career.softserveinc.com/groups/a1ff7270-bc46-4808-9d28-ee3e400c6db9">Реєстрація</a>
+          </div>
+        </div>
+
+        <div class="extras">
+        <a class="tile support" href="https://career.softserveinc.com/uk-ua/technology/course/individual-mentor-consultations">
+          <svg class="pic"><use href="#i-person"/></svg>
+          <p><strong>Потрібно більше персональної підтримки?</strong><span>До курсу можна додати індивідуальні заняття з ментором — щоб детальніше розібрати складні теми чи індивідуально попрацювати над практичними завданнями. Заняття проходять онлайн та доповнюють основну програму курсу. Дізнатися більше.</span></p>
+        </a>
+        <aside class="aid">
+          <svg class="pic"><use href="#i-ribbon"/></svg>
+          <p>Хочемо зробити навчання в ІТ доступнішим для тих, хто дуже хоче навчатися, але не має можливості оплатити курс. Пропонуємо кілька безплатних місць на курсі ветеранам, внутрішньо переміщеним особам та людям із вразливих груп. Будь ласка, заповни <a href="https://career.softserveinc.com/social-request/a17e6e80-3cea-49c1-990e-6fc7865eed08">форму</a>, поясни свою ситуацію та виконай тестове завдання, адже тобі знадобляться базові знання, щоб успішно пройти курс. Безплатне навчання можна отримати тільки на один курс.</p>
+        </aside>
+        </div>
+        <p class="note">Послуги надаються ТОВ «СофтСерв Технології», онлайн. <a href="https://career.softserveinc.com/uploads/files/%D0%94%D0%BE%D0%B3_%D1%80%D0%B0%D1%85_%D0%A1%D0%A1%D0%A2_%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4_%D0%BD%D0%B0_%D1%81%D0%B0%D0%B8%CC%86%D1%82_%D0%B7%D0%B2%D0%B8%D1%87%D0%B0%D0%B8%CC%86%D0%BD%D1%96%20%D0%BA%D1%83%D1%80%D1%81%D0%B8_05.12.2025.pdf">Приклад рахунку-договору</a></p>
+
+        <h2 id="details">Деталі курсу</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-format" data-tab aria-selected="true" aria-controls="panel-format">Графік та формат</button>
+          <button type="button" role="tab" id="tab-faq" data-tab aria-selected="false" aria-controls="panel-faq">FAQ</button>
+        </div>
+
+        <div id="panel-format" data-panel role="tabpanel" aria-labelledby="tab-format">
+          <ul class="format-list">
+            <li>
+              <svg class="pic"><use href="#i-stack"/></svg>
+              <p><strong>Заняття</strong><span>Два заняття на тиждень з ментором, розбір тем та практичні завдання. Понеділок, п’ятниця о 18:00. Тривалість — до 2 годин.</span></p>
+            </li>
+            <li>
+              <svg class="pic"><use href="#i-chat"/></svg>
+              <p><strong>Зв’язок</strong><span>Комунікація з ментором у Discord-чаті.</span></p>
+            </li>
+            <li>
+              <svg class="pic"><use href="#i-check"/></svg>
+              <p><strong>Практика</strong><span>Додаткові матеріали та домашні завдання з перевіркою.</span></p>
+            </li>
+            <li>
+              <svg class="pic"><use href="#i-globe"/></svg>
+              <p><strong>Мова</strong><span>Українська, частина матеріалів англійською рівня A2.</span></p>
+            </li>
+            <li>
+              <svg class="pic"><use href="#i-clock"/></svg>
+              <p><strong>Тривалість</strong><span>2 місяці, 18 занять.</span></p>
+            </li>
+          </ul>
+        </div>
+
+
+        <div id="panel-faq" data-panel class="faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+          <details open>
+            <summary>Чи є вимоги до навчання на курсі?</summary>
+            <p>Для навчання на курсі потрібно мати базові навички з JavaScript/TypeScript, HTML/CSS, Git та розуміти теорію тестування. Ці знання ти можеш отримати на курсах «Основи тестування та ІТ», «Основи автоматизації тестування» та «Основи Javascript/Typescript».</p>
+          </details>
+          <details>
+            <summary>Чи є можливість навчатися онлайн у записі, якщо я не можу відвідувати заняття?</summary>
+            <p>Так, курс має гнучкий графік, що дозволяє навчатися онлайн у зручний для тебе час в межах спринту. Рекомендуємо приділяти 2–3 години щодня, щоб засвоїти матеріал курсу.</p>
+          </details>
+          <details>
+            <summary>Чи отримаю я сертифікат про проходження курсу?</summary>
+            <p>Так, це сертифікат міжнародного зразка від ІТ-компанії. Щоб отримати його, потрібно виконати понад 50% програми курсу.</p>
+          </details>
+          <details>
+            <summary>Чи це легальний курс?</summary>
+            <p>Так, курс є повністю легальним і базується на виконанні практичних завдань виключно на навчальних вразливих VM.</p>
+          </details>
+        </div>
+
+        <h2>Переваги навчання у нас</h2>
+        <div class="carousel" data-carousel>
+          <div class="carousel-view">
+            <div class="carousel-track">
+              <article><svg class="pic"><use href="#i-layers"/></svg><div><h3>Розвиток</h3><p>Доступ до додаткових e-курсів</p></div></article>
+              <article><svg class="pic"><use href="#i-person"/></svg><div><h3>Підтримка</h3><p>Від досвідчених менторів та навчальних ШІ-помічників</p></div></article>
+              <article><svg class="pic"><use href="#i-people"/></svg><div><h3>Ком’юніті</h3><p>Спільнота однодумців у Discord</p></div></article>
+              <article><svg class="pic"><use href="#i-cert"/></svg><div><h3>Сертифікат</h3><p>Міжнародного зразка від ІТ-компанії</p></div></article>
+              <article><svg class="pic"><use href="#i-globe"/></svg><div><h3>Мова</h3><p>Українська (матеріали англійською)</p></div></article>
+              <article><svg class="pic"><use href="#i-bubbles"/></svg><div><h3>Мовний апгрейд</h3><p>Безкоштовний розмовний клуб з англійської</p></div></article>
+              <article><svg class="pic"><use href="#i-check"/></svg><div><h3>Практика</h3><p>Закріплення теорії через практичні завдання курсу</p></div></article>
+              <article><svg class="pic"><use href="#i-spark"/></svg><div><h3>ШІ / AI</h3><p>Навчаємо використовувати сучасні ШІ-помічники та інструменти</p></div></article>
+              <article><svg class="pic"><use href="#i-event"/></svg><div><h3>Soft skills</h3><p>Закриті події з експертами компанії</p></div></article>
+            </div>
+          </div>
+          <div class="carousel-bar">
+            <button type="button" class="icon-btn" data-prev aria-label="Попередня перевага">‹</button>
+            <div class="dots" data-dots></div>
+            <button type="button" class="icon-btn" data-next aria-label="Наступна перевага">›</button>
+          </div>
+        </div>
+
+        <h2>Твоїм ментором буде</h2>
+        <div class="mentor">
+          <div class="mentor-photo">
+            <svg class="pic" aria-hidden="true"><use href="#i-person"/></svg>
+            <img src="images/mentor.jpg" alt="Ольга Шутилєва" width="152" height="190" hidden onload="this.hidden=false" onerror="this.remove()">
+          </div>
+          <div>
+            <h3>Ольга Шутилєва</h3>
+            <p class="role">Ментор SoftServe Academy · Україна</p>
+            <p class="bio">8+ років професійного досвіду в IT. Технології: Java, TAQC, JavaScript / TypeScript, React.</p>
+            <p><a href="https://www.linkedin.com/in/olha-shutylieva/" target="_blank" rel="noopener">LinkedIn</a></p>
+          </div>
+        </div>
+
+        <section class="ask" id="ask">
+          <h2>Є питання?</h2>
+          <p>Напиши тут — повідомлення лишиться в цьому браузері. Для відповіді академії зателефонуй <a href="tel:0800603000">0 800 60 3000</a> (пн–пт, 10:00–19:00, безкоштовно по Україні) або скористайся <a href="https://softserveinc.com/uk-ua/contact">контактною формою</a>.</p>
+          <form id="ask-form">
+            <p id="ask-error" class="error hidden">Заповни ім’я, робочу пошту, повідомлення від 8 символів і підтвердь згоду.</p>
+            <label>Ім’я
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label>Ел. пошта
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label>Повідомлення
+              <textarea name="message" required></textarea>
+            </label>
+            <label class="check">
+              <input name="consent" type="checkbox" required>
+              <span>Я ознайомився(-лася) із Загальними положеннями й умовами та Політикою конфіденційності та приймаю їх.</span>
+            </label>
+            <button class="btn" type="submit">Надіслати</button>
+          </form>
+          <p id="ask-ok" class="hidden">Записано, <strong></strong>. Питання збережено лише в цьому браузері.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© Copyright 2026 SoftServe Inc.</span>
+    <a href="https://career.softserveinc.com/uk-ua/courses">Схожі курси</a>
+  </footer>
+  <script src="js/main.js?v=17"></script>
+</body>
+</html>
